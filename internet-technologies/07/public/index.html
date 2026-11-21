@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои книги</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Мои книги</h1>
+
+    <form id="book-form" novalidate>
+      <input id="book-title" placeholder="Название">
+      <input id="book-author" placeholder="Автор">
+      <input id="book-year" type="number" placeholder="Год">
+      <button type="submit">Добавить</button>
+    </form>
+
+    <div class="toolbar">
+      <button id="reload" type="button">Обновить</button>
+      <span id="status"></span>
+    </div>
+
+    <p id="message" role="status"></p>
+    <ul id="book-list"></ul>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Отсечение многоугольника: Сазерленд-Ходжман</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Отсечение многоугольника: алгоритм Сазерленда-Ходжмана</h1>
+
+  <section>
+    <h2>1. Многоугольник</h2>
+    <div class="controls">
+      <label>
+        Готовый пример
+        <select id="preset"></select>
+      </label>
+      <label><input type="checkbox" id="clickMode"> добавлять вершины кликом по полю</label>
+      <button id="clearPoly">Очистить вершины</button>
+    </div>
+    <div class="controls">
+      <label>
+        Вершины (по одной на строке: x y; допустимо от 0 до 40 по x и от 0 до 30 по y)
+        <textarea id="points" rows="8"></textarea>
+      </label>
+    </div>
+
+    <h2>2. Окно отсечения</h2>
+    <div class="controls">
+      <label>xmin <input type="number" id="xmin" value="10"></label>
+      <label>xmax <input type="number" id="xmax" value="30"></label>
+      <label>ymin <input type="number" id="ymin" value="8"></label>
+      <label>ymax <input type="number" id="ymax" value="22"></label>
+      <button id="run">Отсечь</button>
+    </div>
+
+    <h2>3. Этап для показа</h2>
+    <div class="controls">
+      <label>
+        Этап
+        <select id="stage"></select>
+      </label>
+      <button id="stagePrev">Назад</button>
+      <button id="stageNext">Вперёд</button>
+      <label><input type="checkbox" id="fillResult"> залить результат этапа (Scanline из ЛР5)</label>
+    </div>
+
+    <p id="message" class="message"></p>
+    <canvas id="canvas" width="600" height="450"></canvas>
+    <p class="legend">
+      Серый пунктир: исходный многоугольник. Синий прямоугольник: окно.
+      Красный контур: многоугольник после выбранного этапа. Точки: его вершины.
+    </p>
+  </section>
+
+  <section>
+    <h2>Промежуточные результаты</h2>
+    <table>
+      <thead>
+        <tr><th>Этап</th><th>Число вершин</th><th>Координаты</th></tr>
+      </thead>
+      <tbody id="stagesBody"></tbody>
+    </table>
+
+    <h2>Переходы рёбер на выбранном этапе</h2>
+    <p class="legend" id="logTitle"></p>
+    <table>
+      <thead>
+        <tr><th>№</th><th>S</th><th>P</th><th>S: in/out</th><th>P: in/out</th><th>переход</th><th>что записано</th></tr>
+      </thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Обязательные тесты (окно 10, 30, 8, 22)</h2>
+    <div class="controls">
+      <button id="runTests">Прогнать тесты</button>
+      <span id="testSummary"></span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>№</th><th>тест</th><th>результат</th><th>итог</th><th></th></tr>
+      </thead>
+      <tbody id="testsBody"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

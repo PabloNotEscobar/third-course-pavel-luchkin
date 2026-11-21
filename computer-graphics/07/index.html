@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактор геометрических преобразований</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Геометрические преобразования на плоскости</h1>
+
+  <section>
+    <h2>1. Исходная фигура</h2>
+    <div class="controls">
+      <label><input type="checkbox" id="clickMode"> добавлять вершины кликом по полю (целые координаты)</label>
+      <button id="clearPoly">Очистить вершины</button>
+    </div>
+    <div class="controls">
+      <label>
+        Вершины (по одной на строке: x y; поле 0..20 по x и 0..15 по y)
+        <textarea id="points" rows="6"></textarea>
+      </label>
+    </div>
+
+    <h2>2. Параметры</h2>
+    <div class="params">
+      <fieldset>
+        <legend>Перенос</legend>
+        <label>tx <input type="number" id="tx" value="6" step="any"></label>
+        <label>ty <input type="number" id="ty" value="1" step="any"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Масштаб</legend>
+        <label>sx <input type="number" id="sx" value="1.5" step="any"></label>
+        <label>sy <input type="number" id="sy" value="1" step="any"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Поворот</legend>
+        <label>угол, градусы <input type="number" id="angle" value="45" step="any"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Центр поворота и масштаба</legend>
+        <label>cx <input type="number" id="cx" value="4.5" step="any"></label>
+        <label>cy <input type="number" id="cy" value="4" step="any"></label>
+        <br>
+        <label>
+          взять из фигуры
+          <select id="centerPick"></select>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="controls">
+      <label>
+        Порядок
+        <select id="order">
+          <option value="A">A: сначала повернуть, потом перенести</option>
+          <option value="B">B: сначала перенести, потом повернуть</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="showOther" checked> показать на поле и другой порядок</label>
+      <button id="apply">Применить</button>
+      <button id="reset">Сброс</button>
+    </div>
+
+    <p id="message" class="message"></p>
+    <canvas id="canvas" width="600" height="450"></canvas>
+    <p class="legend">
+      <span class="sw" style="background:#7f8c8d"></span>исходный контур
+      <span class="sw" style="background:#c0392b"></span>результат выбранного порядка
+      <span class="sw" style="background:#27ae60"></span>результат другого порядка
+      <span class="sw" style="background:#2e86c1"></span>центр (cx, cy).
+      Единица поля: 1 клетка, ось Y направлена вниз.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Таблица вершин</h2>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Вершина</th>
+          <th colspan="2">исходные</th>
+          <th colspan="2" id="thSelected">новые (выбранный порядок)</th>
+          <th colspan="2" id="thOther">другой порядок</th>
+        </tr>
+        <tr><th>x</th><th>y</th><th>x</th><th>y</th><th>x</th><th>y</th></tr>
+      </thead>
+      <tbody id="vertsBody"></tbody>
+    </table>
+
+    <h2>4. Матрицы 3 x 3</h2>
+    <pre id="matrices"></pre>
+  </section>
+
+  <section>
+    <h2>5. Обязательные проверки</h2>
+    <div class="controls">
+      <button id="runTests">Прогнать проверки</button>
+      <span id="testSummary"></span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>№</th><th>проверка</th><th>результат</th><th>итог</th></tr>
+      </thead>
+      <tbody id="testsBody"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

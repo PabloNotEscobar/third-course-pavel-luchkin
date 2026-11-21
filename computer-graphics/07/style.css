@@ -1,0 +1,147 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  max-width: 950px;
+}
+
+section {
+  margin-bottom: 36px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.controls input[type="number"] {
+  width: 70px;
+}
+
+.controls textarea {
+  display: block;
+  margin-top: 4px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+canvas {
+  border: 1px solid #333;
+  background: #fff;
+  display: block;
+}
+
+.legend {
+  font-size: 13px;
+  color: #555;
+}
+
+.message {
+  min-height: 20px;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.message.error {
+  color: #c0392b;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 6px 0 14px;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 4px 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+td.pass {
+  color: #1e8449;
+  font-weight: bold;
+}
+
+td.fail {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+h3 {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+pre {
+  background: #fafafa;
+  border: 1px solid #ccc;
+  padding: 10px;
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.controls input[type="range"] {
+  width: 300px;
+}
+
+button.active {
+  background: #d6eaf8;
+}
+
+pre.table {
+  margin: 0 0 10px;
+}
+
+select {
+  font-size: 14px;
+}
+
+td.left {
+  text-align: left;
+}
+
+.params {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+.params fieldset {
+  border: 1px solid #bbb;
+  margin: 0;
+  padding: 6px 10px 8px;
+}
+
+.params legend {
+  font-size: 13px;
+  color: #555;
+}
+
+.params label {
+  margin-right: 8px;
+}
+
+.params input[type="number"] {
+  width: 64px;
+}
+
+.legend .sw {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px 0 10px;
+  vertical-align: middle;
+}
+
+tr.selected td {
+  background: #fdf2e9;
+}
