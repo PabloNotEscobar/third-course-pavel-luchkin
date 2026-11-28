@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог книг и переносы</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Каталог книг</h1>
+
+    <form id="book-form" novalidate>
+      <input id="book-title" placeholder="Название">
+      <input id="book-author" placeholder="Автор">
+      <input id="book-year" type="number" placeholder="Год">
+      <button type="submit">Добавить</button>
+    </form>
+
+    <div class="filters">
+      <input id="search" type="search" placeholder="Поиск по названию">
+      <select id="available-filter" aria-label="Доступность">
+        <option value="">Все</option>
+        <option value="true">Доступные</option>
+        <option value="false">Недоступные</option>
+      </select>
+      <select id="sort" aria-label="Сортировка">
+        <option value="id">По ID</option>
+        <option value="title">По названию</option>
+        <option value="author">По автору</option>
+        <option value="year">По году</option>
+        <option value="available">По доступности</option>
+      </select>
+      <select id="order" aria-label="Направление">
+        <option value="asc">По возрастанию</option>
+        <option value="desc">По убыванию</option>
+      </select>
+      <select id="limit" aria-label="Записей на странице">
+        <option value="5">5 на странице</option>
+        <option value="10">10 на странице</option>
+        <option value="20">20 на странице</option>
+      </select>
+      <button id="reset" type="button">Сбросить</button>
+    </div>
+
+    <div class="toolbar">
+      <span id="status"></span>
+    </div>
+
+    <p id="message" role="status"></p>
+    <ul id="book-list"></ul>
+
+    <div class="pager">
+      <button id="prev" type="button">Назад</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Вперёд</button>
+    </div>
+
+    <section id="transfers" class="transfers">
+      <h2>Экземпляры по филиалам</h2>
+
+      <form id="transfer-form" novalidate>
+        <select id="transfer-book" aria-label="Книга"></select>
+        <select id="transfer-from" aria-label="Из филиала"></select>
+        <select id="transfer-to" aria-label="В филиал"></select>
+        <input id="transfer-quantity" type="number" min="1" step="1" placeholder="Сколько">
+        <button id="transfer-submit" type="submit">Перенести</button>
+      </form>
+
+      <p id="transfer-message" role="status"></p>
+
+      <p id="stock-summary"></p>
+      <div class="table-wrap">
+        <table id="stock-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Журнал переносов (последние 50)</h3>
+      <ul id="transfer-log"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
