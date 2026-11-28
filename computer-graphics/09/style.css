@@ -1,0 +1,158 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px 20px 40px;
+  background: #f4f6f8;
+  color: #222;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 18px 0 8px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 14px 0 6px;
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.panel {
+  flex: 0 0 360px;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #d5d8dc;
+  border-radius: 4px;
+  padding: 4px 14px 14px;
+}
+
+.view {
+  flex: 1 1 640px;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #aab7b8;
+}
+
+.row {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.row label {
+  margin-right: 10px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 150px 1fr 56px;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.slider output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input[type="number"] {
+  width: 70px;
+  grid-column: 2 / 4;
+}
+
+button {
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+select {
+  font-size: 14px;
+  padding: 3px;
+}
+
+.note {
+  color: #566573;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.note.error {
+  color: #c0392b;
+}
+
+.info {
+  margin-top: 6px;
+}
+
+table {
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+  max-width: 100%;
+}
+
+th, td {
+  border: 1px solid #c8ccd0;
+  padding: 5px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eaeded;
+}
+
+pre {
+  background: #fff;
+  border: 1px solid #c8ccd0;
+  padding: 8px 12px;
+  display: inline-block;
+  margin: 0;
+  font-size: 14px;
+}
+
+.pass {
+  color: #1e8449;
+  font-weight: bold;
+}
+
+.fail {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+#testSummary {
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+.colors label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+#diagnostics {
+  font-size: 14px;
+  color: #222;
+  max-width: 640px;
+}

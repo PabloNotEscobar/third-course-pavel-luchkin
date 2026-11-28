@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D-каркас: матрицы 4x4 и проекции</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Интерактивная 3D-каркасная модель</h1>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Управление</h2>
+
+      <div class="row">
+        <label>Модель
+          <select id="model">
+            <option value="cube">Куб</option>
+            <option value="pyramid">Пирамида</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        Проекция:
+        <label><input type="radio" name="projection" value="perspective" checked> перспективная</label>
+        <label><input type="radio" name="projection" value="ortho"> ортографическая</label>
+      </div>
+
+      <div class="slider"><label for="ax">Угол X</label><input type="range" id="ax" min="-180" max="180" step="1" value="0"><output id="axOut"></output></div>
+      <div class="slider"><label for="ay">Угол Y</label><input type="range" id="ay" min="-180" max="180" step="1" value="0"><output id="ayOut"></output></div>
+      <div class="slider"><label for="az">Угол Z</label><input type="range" id="az" min="-180" max="180" step="1" value="0"><output id="azOut"></output></div>
+      <div class="slider"><label for="scale">Масштаб</label><input type="range" id="scale" min="0.2" max="3" step="0.05" value="1"><output id="scaleOut"></output></div>
+      <div class="slider"><label for="tz">Расстояние tz</label><input type="range" id="tz" min="0" max="15" step="0.05" value="5"><output id="tzOut"></output></div>
+      <div class="slider"><label for="f">Фокус f</label><input type="range" id="f" min="50" max="800" step="10" value="250"><output id="fOut"></output></div>
+      <div class="slider"><label for="near">Ближняя плоскость near</label><input type="number" id="near" min="0.01" max="1" step="0.01" value="0.1"></div>
+
+      <div class="row">
+        <button id="play" type="button">Пуск</button>
+        <button id="reset" type="button">Сброс</button>
+        <span class="note">Вращение вокруг Y, 30 градусов в секунду</span>
+      </div>
+      <p id="message" class="note"></p>
+    </section>
+
+    <section class="view">
+      <canvas id="canvas" width="640" height="480"></canvas>
+      <p class="note">Камера в начале координат смотрит вдоль +Z, X вправо, Y вверх. Каркас рисует все рёбра, скрытые линии не удаляются.</p>
+    </section>
+  </div>
+
+  <section class="info">
+    <h2>Выбранная вершина</h2>
+    <div class="row">
+      <label>Вершина
+        <select id="vertex"></select>
+      </label>
+    </div>
+    <table>
+      <thead>
+        <tr><th>до преобразования</th><th>после матрицы модели</th><th>экранные координаты</th></tr>
+      </thead>
+      <tbody>
+        <tr><td id="vBefore"></td><td id="vAfter"></td><td id="vScreen"></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Матрица модели 4 x 4</h2>
+    <p class="note">M = T(0,0,tz) * Rz * Ry * Rx * S</p>
+    <pre id="matrix"></pre>
+  </section>
+
+  <section class="info">
+    <h2>Испытания</h2>
+    <div class="row">
+      <button id="runTests" type="button">Прогнать все проверки</button>
+      <span id="testSummary"></span>
+    </div>
+
+    <h3>Обязательные испытания (часть 6)</h3>
+    <table>
+      <thead><tr><th>№</th><th>испытание</th><th>результат</th><th>итог</th></tr></thead>
+      <tbody id="trialBody"></tbody>
+    </table>
+
+    <h3>Математические проверки (раздел 12)</h3>
+    <table>
+      <thead><tr><th>№</th><th>проверка</th><th>результат</th><th>итог</th></tr></thead>
+      <tbody id="mathBody"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
